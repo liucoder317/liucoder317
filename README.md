@@ -6,7 +6,7 @@
 
 | 项目 | 内容 | 状态 |
 |---|---|---|
-| [foc&#8209;joint&#8209;servo](https://github.com/liucoder317/foc-joint-servo) | STM32G431 驱动板 + 24 V PMSM 单关节伺服。纯 C 手写 FOC（无 MCSDK），含三环控制、硬件保护与经典 CAN 接口 | M0、M1.1–M1.3 已实测（20 kHz PWM / 500 ns 死区 / 同步采样 / 零偏与过欠压封波锁存）<br>下一步：M1.4 硬件过流封波与 M2 手写 FOC |
+| [foc&#8209;joint&#8209;servo](https://github.com/liucoder317/foc-joint-servo) | STM32G431 驱动板 + 24 V PMSM 单关节伺服。纯 C 手写 FOC（无 MCSDK），含三环控制、硬件保护与经典 CAN 接口 | M0、M1 全量实测收官（20 kHz PWM / 500 ns 死区 / TRGO2 同步采样 / 零偏与过欠压 / 硬件+软件两级过流封波 / bsp+servo 分层重构）<br>下一步：M2 纯 C FOC 变换、SVPWM 与主机单元测试 |
 
 ### 技术栈
 
