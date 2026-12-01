@@ -44,7 +44,7 @@
 
 #### ⚡ Tech Stack & Lab
 
-> 🔬 坚持 **手写底层 + 仪表实测闭环**（波形/数据留档）
+> 📊 [查看 FOC 实测波形与测试日志 →](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/test-log.md)
 
 - 💻 **语言与平台**：C · STM32G4 / F4 / F1
 - 🧩 **核心外设**：TIM1 中心对齐互补 PWM & 死区 · ADC 注入组同步采样 · 片内 OPAMP · COMP + DAC 硬件过流保护 · 正交编码器 · Classic CAN · UART / GPIO
