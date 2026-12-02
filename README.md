@@ -25,12 +25,13 @@
 #### 🔧 Featured Projects
 
 <p>
-<strong><a href="https://github.com/liucoder317/foc-joint-servo">foc-joint-servo</a></strong> -- <code>STM32G431 · 24V PMSM</code> -- <code>M0~M1 实测收官</code><br/>
+<strong><a href="https://github.com/liucoder317/foc-joint-servo">foc-joint-servo</a></strong> -- <code>STM32G431 · 24V PMSM</code> -- <code>M0~M2 实测收官</code><br/>
 基于 STM32G431 + 24 V PMSM 的单关节 FOC 伺服驱动器，纯 C 手写（不依赖 MCSDK），含三环控制、硬件保护与经典 CAN 指令接口。<br/>
 </p>
 
-- ✅ **M0 / M1 已完成实测**：20 kHz 中心对齐互补 PWM + 500 ns 死区、TRGO2 同步注入采样、零偏校准与过欠压、硬件 + 软件两级过流封波、`bsp + servo` 分层重构
-- 🚧 **进行中（M2）**：纯 C FOC 变换、SVPWM 与主机单元测试
+- ✅ **M0 / M1 硬件底座**：20 kHz 互补 PWM + 500 ns 死区、TRGO2 同步采样、零偏与过欠压、硬件+软件两级过流封波、`bsp + servo` 分层
+- ✅ **M2 纯 C FOC & 开环实测**：手写 Clarke / Park / 反 Park / SVPWM，PC 端 `gcc` 零警告单测 `11/11` 通过，24 V 带电机 VF 正反转丝滑实测验收
+- 🚧 **进行中（M3）**：电流采样极性核对、d/q 轴 PI 电流环与抗积分饱和
 
 <!-- 后续完成新项目（如步进电机 / 网关 / BMS）并推送公开仓库后，按下面格式取消注释追加：
 <p>
