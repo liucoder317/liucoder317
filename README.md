@@ -10,6 +10,9 @@
     <code>🚌 Classic CAN</code>
     <code>🔧 Embedded Software</code>
   </p>
+  <p>
+    <strong>🌐 个人主页与完整实测作品集：<a href="https://liucoder317.github.io">liucoder317.github.io →</a></strong>
+  </p>
   <!-- 可选补充（填好后取消注释即可展示）：
   <p>
     <code>📍 Base in 你的城市</code>
