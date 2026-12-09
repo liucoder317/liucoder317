@@ -28,13 +28,13 @@
 #### 🔧 Featured Projects
 
 <p>
-<strong><a href="https://github.com/liucoder317/foc-joint-servo">foc-joint-servo</a></strong> -- <code>STM32G431 · 24V PMSM</code> -- <code>M0~M2 实测收官</code><br/>
+<strong><a href="https://github.com/liucoder317/foc-joint-servo">foc-joint-servo</a></strong> -- <code>STM32G431 · 24V PMSM</code> -- <code>M0~M3 阶段 1 闭环</code><br/>
 基于 STM32G431 + 24 V PMSM 的单关节 FOC 伺服驱动器，纯 C 手写（不依赖 MCSDK），含三环控制、硬件保护与经典 CAN 指令接口。<br/>
 </p>
 
-- ✅ **M0 / M1 硬件底座**：20 kHz 互补 PWM + 500 ns 死区、TRGO2 同步采样、零偏与过欠压、硬件+软件两级过流封波、`bsp + servo` 分层
-- ✅ **M2 纯 C FOC & 开环实测**：手写 Clarke / Park / 反 Park / SVPWM，PC 端 `gcc` 零警告单测 `11/11` 通过，24 V 带电机 VF 正反转丝滑实测验收
-- 🚧 **进行中（M3）**：电流采样极性核对、d/q 轴 PI 电流环与抗积分饱和
+- ✅ **M0～M2 底座与开环**：20 kHz 互补 PWM + 500 ns 死区、TRGO2 同步采样、过欠压/硬件 Break + 软件两级过流、`Core/bsp/servo/foc` 分层解耦与 24 V 带载 VF 正反转验收
+- ✅ **M3 锁轴电流环 + 硬实时/辨识/FRA 伯德图**：20 kHz 快环迁入 CCMRAM 峰值 **`7.89～9.92 µs`**、`BASEPRI` 分级临界区与主栈峰值 **`808 B (39.45%)`**、8 点 I-V + 积分电感辨识与死区前馈补偿（`+1.0 A` 上升 **`0.550 ms`**、超调 **`3.47%`**）、片内 14 频点 FRA 实测闭环 `-3 dB` 带宽 **`604.2 Hz`** / 开环相位裕度 **`83.9°`**、PC 端主机单测 **`53/53`** 全绿
+- 🚧 **进行中（M4）**：KTH7823 SPI 绝对角种子 + TIM4 ABZ 有感 1 kHz 速度环闭环与制动能量保护
 
 <!-- 后续完成新项目（如步进电机 / 网关 / BMS）并推送公开仓库后，按下面格式取消注释追加：
 <p>
