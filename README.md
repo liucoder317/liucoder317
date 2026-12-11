@@ -1,80 +1,41 @@
-<div align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Cascadia+Code&weight=700&size=17&color=0078D7&center=true&pause=100000&width=680&lines=Hi,+I'm+liucoder317.+Embedded+%26+Motor+Control+Engineer" alt="Hi, I'm liucoder317" />
-  <p>
-    <img src="https://raw.githubusercontent.com/MartinHeinz/MartinHeinz/master/wave.gif" width="26px" height="26px" />
-    <strong>专注嵌入式软件与电机控制（STM32 · 纯 C 手写 FOC · CAN），正在寻找嵌入式开发机会。</strong>
-  </p>
-  <p>
-    <code>⚙️ STM32G4 / F4 / F1</code>
-    <code>🔄 Pure-C FOC</code>
-    <code>🚌 Classic CAN</code>
-    <code>🔧 Embedded Software</code>
-  </p>
-  <p>
-    <strong>🌐 个人主页与完整实测作品集：<a href="https://liucoder317.github.io">liucoder317.github.io →</a></strong>
-  </p>
-  <!-- 可选补充（填好后取消注释即可展示）：
-  <p>
-    <code>📍 Base in 你的城市</code>
-    <strong>📫 Contact: <a href="mailto:your_email@example.com">your_email@example.com</a></strong>
-  </p>
-  -->
-</div>
+### liucoder317 · 电机控制 / 嵌入式软件
 
-<table>
-<tr>
-<td valign="top" width="52%">
+从零手写 STM32 单关节 FOC 伺服驱动，不用 MCSDK。电流环已在 24 V 永磁同步电机上完成实测验收，目前在做速度环。正在找嵌入式软件或电机控制岗位。
 
-#### 🔧 Featured Projects
+作品集（调试案例、伯德图和测试数据）：**[liucoder317.github.io](https://liucoder317.github.io)**
 
-<p>
-<strong><a href="https://github.com/liucoder317/foc-joint-servo">foc-joint-servo</a></strong> -- <code>STM32G431 · 24V PMSM</code> -- <code>M0~M3 阶段 1 闭环</code><br/>
-基于 STM32G431 + 24 V PMSM 的单关节 FOC 伺服驱动器，纯 C 手写（不依赖 MCSDK），含三环控制、硬件保护与经典 CAN 指令接口。<br/>
-</p>
-
-- ✅ **M0～M2 底座与开环**：20 kHz 互补 PWM + 500 ns 死区、TRGO2 同步采样、过欠压/硬件 Break + 软件两级过流、`Core/bsp/servo/foc` 分层解耦与 24 V 带载 VF 正反转验收
-- ✅ **M3 锁轴电流环 + 硬实时/辨识/FRA 伯德图**：20 kHz 快环迁入 CCMRAM 峰值 **`7.89～9.92 µs`**、`BASEPRI` 分级临界区与主栈峰值 **`808 B (39.45%)`**、8 点 I-V + 积分电感辨识与死区前馈补偿（`+1.0 A` 上升 **`0.550 ms`**、超调 **`3.47%`**）、片内 14 频点 FRA 实测闭环 `-3 dB` 带宽 **`604.2 Hz`** / 开环相位裕度 **`83.9°`**、PC 端主机单测 **`53/53`** 全绿
-- 🚧 **进行中（M4）**：KTH7823 SPI 绝对角种子 + TIM4 ABZ 有感 1 kHz 速度环闭环与制动能量保护
-
-<!-- 后续完成新项目（如步进电机 / 网关 / BMS）并推送公开仓库后，按下面格式取消注释追加：
-<p>
-<strong><a href="https://github.com/liucoder317/项目仓库名">项目名称</a></strong> -- <code>MCU / 核心技术</code> -- <code>状态</code><br/>
-一句话说明核心功能与实测指标。<br/>
-</p>
+<!-- 填好后取消注释：
+联系：<a href="mailto:your_email@example.com">your_email@example.com</a> · 所在城市
 -->
 
-</td>
-<td valign="top" width="48%">
+#### 项目：[foc-joint-servo](https://github.com/liucoder317/foc-joint-servo)
 
-#### ⚡ Tech Stack & Lab
+STM32G431 + 42EM64 永磁同步电机（24 V，4 对极）。FOC 算法、保护状态机和 CAN 协议库用纯 C 编写，不依赖 HAL 的部分可以在电脑上跑单元测试。
 
-> 📊 [查看 FOC 实测波形与测试日志 →](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/test-log.md)
+| 进度 | 内容 |
+| --- | --- |
+| 已完成 M0～M3 | 20 kHz 互补 PWM 和死区、ADC 同步采样、母线和两级过流保护、开环 VF、锁轴电流环 |
+| 进行中 M4 | 有感速度环：编码器接线和方向已实测，编码器模块和旋转电流环代码已完成，待上板 |
+| 计划 M5～M6 | 位置环、CiA 402 状态机、CAN 指令和超时保护 |
 
-- 💻 **语言与平台**：C · STM32G4 / F4 / F1
-- 🧩 **核心外设**：TIM1 中心对齐互补 PWM & 死区 · ADC 注入组同步采样 · 片内 OPAMP · COMP + DAC 硬件过流保护 · 正交编码器 · Classic CAN · UART / GPIO
-- 🛠️ **开发与实测工具**：Keil MDK · STM32CubeMX · VS Code · Git · 逻辑分析仪 · PCAN-USB · 万用表
-- 📚 **当前深入方向**：FOC 电流/速度/位置三环 · FreeRTOS · CANopen / CiA 402
+台架实测数据（24 V 锁轴）：
 
-</td>
-</tr>
-</table>
+- 电流环闭环带宽 **604 Hz**，离散模型预测 641 Hz；相位裕度 84°。用片内注入 14 个频点测出，没有外部频响仪。
+- 1 A 电流阶跃：死区补偿和重新整定后，超调从 12.6% 降到 **3.5%**，上升时间从 1.55 ms 降到 0.55 ms。
+- 20 kHz 快环耗时从 17.2 µs 降到 **8.0 µs**；主栈峰值 808 B / 2 KB。
+- 比较器 +6 A 硬件封波，软件 ±3 A 兜底，故障锁存。
 
-<!--
-📊 GitHub 数据统计卡片（同 LofiSu 风格，等公开仓库数量、C 语言占比和 commit 数更饱满后再取消注释启用）：
+只在电脑上验证、还没上板的部分：CAN 帧编解码和 CiA 402 状态机（单元测试通过）。
 
-<table aria-label="GitHub activity">
-  <tr>
-    <td width="50%">
-      <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=liucoder317&amp;theme=tokyonight" alt="liucoder317's GitHub stats" />
-    </td>
-    <td width="50%">
-      <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=liucoder317&amp;theme=tokyonight" alt="liucoder317's top languages by repository count" />
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2">
-      <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=liucoder317&amp;theme=tokyonight" alt="liucoder317's GitHub contribution activity" />
-    </td>
-  </tr>
-</table>
+完整记录见 [测试日志](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/test-log.md)。
+
+#### 技术栈
+
+- C11 · STM32G4 / F4 / F1 · Python（数据处理和画图）
+- TIM1 互补 PWM · ADC 注入组 · 片内运放 · 比较器 + DAC 过流 · 正交编码器 · SPI 编码器 · Classic CAN · UART
+- Keil MDK · STM32CubeMX · GCC 主机单测 · Cppcheck · Git · 逻辑分析仪 · PCAN-USB
+
+<!-- 新项目公开后按此格式追加：
+#### 项目：[项目名](https://github.com/liucoder317/仓库名)
+一句话说明功能和实测指标。
 -->
