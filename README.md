@@ -3,6 +3,8 @@
   <img alt="liucoder317 · 电机控制 / 嵌入式软件工程师。求职中。STM32G431 纯 C 手写 FOC，电流环闭环带宽 604 Hz 台架实测。" src="assets/header-light.svg" width="100%">
 </picture>
 
+<p align="center"><b>STM32G431 纯 C FOC</b> · 24 V 锁轴电流环实测 604 Hz · 速度环开发中 · <a href="https://github.com/liucoder317/foc-joint-servo/blob/main/docs/test-log.md">实测日志</a></p>
+
 <p align="center">
   <a href="https://liucoder317.github.io"><img alt="作品集 liucoder317.github.io" src="https://img.shields.io/badge/%E4%BD%9C%E5%93%81%E9%9B%86-liucoder317.github.io-2E7479?style=flat-square&logo=githubpages&logoColor=white&labelColor=1F2328"></a>
   <a href="https://github.com/liucoder317/foc-joint-servo"><img alt="项目 foc-joint-servo" src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE-foc--joint--servo-3B6FA8?style=flat-square&logo=github&logoColor=white&labelColor=1F2328"></a>
@@ -17,7 +19,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/kpi-dark.svg">
-  <img alt="台架实测：电流环带宽 604 Hz；1 A 阶跃超调 12.6% 降到 3.5%；快环耗时 17.2 µs 降到 8.0 µs；+6 A 硬件过流封波" src="assets/kpi-light.svg" width="100%">
+  <img alt="台架实测：电流环带宽 604 Hz；1 A 阶跃超调 12.6% 降到 3.5%；快环耗时 17.2 µs 降到 7.95 µs（阶跃测试），全工况峰值 9.92 µs；+6 A 硬件过流封波" src="assets/kpi-light.svg" width="100%">
 </picture>
 
 #### 项目 · [foc-joint-servo](https://github.com/liucoder317/foc-joint-servo)
@@ -36,7 +38,7 @@ STM32G431 驱动 42EM64 永磁同步电机（24 V，4 对极），做一个能�
 **调试记录**
 
 - **死区补偿引起零点自激**：按实测电流判断补偿方向，在过零处形成约 -3.7 Ω 负阻。改为指令电流前馈，零点稳态 ±0.01 A。
-- **快环 17.2 µs → 8.0 µs**：中断里直接读写寄存器，限幅去掉 `hypotf`，快环放进 CCMRAM，主栈峰值 808 B / 2 KB。
+- **快环 17.2 µs → 7.95 µs（阶跃测试）**：中断里直接读写寄存器，限幅去掉 `hypotf`，快环放进 CCMRAM。开死区补偿和扫频时峰值 9.92 µs，在 10 µs 预算内；主栈峰值 808 B / 2 KB。
 - **片内测伯德图**：快环里注入 14 个频点做正交解调，不用外部频响仪，实测 604 Hz，与模型偏差 -5.7%。
 
 只在电脑上验证、还没上板：CAN 帧编解码和 CiA 402 状态机。
