@@ -32,8 +32,8 @@
 ### [can-motion-hub](https://github.com/liucoder317/can-motion-hub) · 基于 FreeRTOS 的多轴 CAN 运动控制中枢（双板已实测）
 
 - **硬件与分层**：`STM32G0B1`（FreeRTOS + `FDCAN1 TX Queue`）主站 + `G431` 伺服从站 + `F405`（`TMC2209` + `MT6701` + 隔离 CAN）步进从站，共用 `common/can_proto/` 纯 C 协议代码。
-- **已测完的部分**：`G0B1 ↔ G431` 双板 500 kbps 持续通信 390,297 帧零溢出，测过编码器故障跨板急停、主站断电重启 6 ms 同步锁存和 75～80% 负载 30/30 轮急停 `max 383.7 µs`；主站 **34/34** 单测通过；F405 既有单板步进闭环（20 mm / 6600 Hz）和早期隔离 CAN 双板（60.1 Ω）已测。
-- **未测项与链接**：F405 按新协议重写接入、三板通电联调与限能夹具受控 Bus-Off 待完成；[双板实测日志](https://github.com/liucoder317/can-motion-hub/blob/main/docs/test-log.md) · [3D 拓扑模型（方案示意）](https://liucoder317.github.io/demos/can-3board-review.html)。
+- **已测完的部分**：`G0B1 ↔ G431` 双板 500 kbps 持续通信 390,297 帧零溢出，测过编码器故障跨板急停、主站断电重启 6 ms 同步锁存和 75～80% 负载 30/30 轮急停 `max 383.7 µs`；双轴与 F405 从站代码已接入，**9 套主机 C 测试、13 项生成区回归与 Cppcheck 23 编译单元**全通过；F405 既有单板步进闭环（20 mm / 6600 Hz）和早期隔离 CAN 双板（60.1 Ω）已测。
+- **未测项与链接**：F405 单板上电核查（`B0505S ≤ 5.25 V` 与四级测地）、三板通电联调与限能夹具受控 Bus-Off 待完成；[双板实测日志](https://github.com/liucoder317/can-motion-hub/blob/main/docs/test-log.md) · [3D 拓扑模型（方案示意）](https://liucoder317.github.io/demos/can-3board-review.html)。
 
 ## 四个实机排障案例
 
@@ -45,8 +45,8 @@
 ## 阶段进度与下一阶段
 
 - **已实测｜`foc-joint-servo` M0～M5（v1.0）**：20 kHz 电流环、参数辨识与片内扫频、CCMRAM 优化、1 kHz 速度/位置闭环、500 kbps CAN、急停与拔线锁存、138 项单测。
-- **已实测｜`can-motion-hub` M1 双板联调**：G0B1 FreeRTOS + TX Queue 主站、39 万帧稳态、跨板急停与冷启动 6 ms 同步锁存、75～80% 负载 30 轮急停 `max 383.7 µs`、34 项单测。
-- **进行中｜`can-motion-hub` M2 三板接入**：F405 按共享协议重写并上板，三板通电联调、100～1000 轮双轴高负载急停分布、限能夹具受控 Bus-Off。
+- **已实测｜`can-motion-hub` M1 双板联调**：G0B1 FreeRTOS + TX Queue 主站、39 万帧稳态、跨板急停与冷启动 6 ms 同步锁存、75～80% 负载 30 轮急停 `max 383.7 µs`。
+- **进行中｜`can-motion-hub` M2 三板接入**：F405 固件与双轴主站调度已接入并过 9 套主机单测与 Cppcheck 23 编译单元；待单板上电核查、三板通电联调、100～1000 轮双轴急停分布与限能夹具受控 Bus-Off。
 - **筹备中｜`foc-joint-servo` v2.0**：双向扫描 + 反电动势双法 Kt 标定（目标偏差 ≤ 5%）、Flash 齿槽/摩擦补偿表、ABZ-PLL 与力矩域 MIT 阻抗控制。
 
 ## 工业背景与验证工具
