@@ -1,45 +1,50 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="liucoder317 · 社招 · 深圳 · 电机驱动 FOC / 关节伺服 / 具身底层运控。STM32G431 纯 C FOC 电流环片内扫频带宽 604.2 Hz，相位裕度 83.9°。" src="assets/header-light.svg" width="100%">
+  <img alt="liucoder317 · 嵌入式软件工程师（电机控制与机器人关节伺服），深圳，3 年伺服与步进驱动器研发背景。STM32G431 电流环 14 点片内扫频带宽 604.2 Hz，相位裕度 83.9°。" src="assets/header-light.svg" width="100%">
 </picture>
 
 <p align="center">
   <a href="https://liucoder317.github.io/">工程作品集站点</a> ·
-  <a href="https://github.com/liucoder317/foc-joint-servo">项目一：单关节 FOC 伺服</a> ·
-  <a href="https://github.com/liucoder317/can-motion-hub">项目二：多轴 CAN 运动中枢</a> ·
-  <a href="https://github.com/liucoder317/foc-joint-servo/blob/main/docs/test-log.md">完整实测日志</a>
+  <a href="https://github.com/liucoder317/foc-joint-servo">foc-joint-servo</a> ·
+  <a href="https://github.com/liucoder317/can-motion-hub">can-motion-hub</a> ·
+  <a href="https://github.com/liucoder317/foc-joint-servo/blob/main/docs/test-log.md">FOC 实测日志</a> ·
+  <a href="https://github.com/liucoder317/can-motion-hub/blob/main/docs/test-log.md">双板 CAN 日志</a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/kpi-dark.svg">
-  <img alt="电流环闭环带宽 604.2 Hz，+1 A 电流阶跃超调 3.47%，三环加 CAN 快环峰值 14.51 µs，经典 CAN 20 轮重复极差不超过 0.008 rad。" src="assets/kpi-light.svg" width="100%">
-</picture>
+## 核心实测摘要
 
-## 核心公开工程
-
-| 项目 | 硬件与架构 | 当前状态与实测摘要 |
+| 指标 | 实测结果 | 工况与测量口径 |
 | --- | --- | --- |
-| [**foc&#8209;joint&#8209;servo**](https://github.com/liucoder317/foc-joint-servo) | `STM32G431` + `42EM64` + `KTH7823` + `SIT1050T`；零 HAL 纯 C 三环 FOC 与 CAN 协议库 | **台架实测（v1.0 收官）**：电流环 **604.2 Hz / 83.9°**；+1 A 超调 **3.47%**；20 轮 CAN 往返误差 **≤ 0.010 rad**、极差 **≤ 0.008 rad**、0 丢帧；快环 **14.51 µs**；**121/121** 单测 |
-| [**can&#8209;motion&#8209;hub**](https://github.com/liucoder317/can-motion-hub) | `STM32G0B1`（FreeRTOS + `FDCAN1 TX Queue`）+ `G431` + `F405`（真隔离）；共享 `can_proto` | **已建仓 · 验证中**：G0B1 FreeRTOS + TX Queue 实编 **0 Error / 0 Warning**；下一步压测 70～80% 负载 `N ≥ 1000` 急停延迟分布（目标 `≤ 1 ms`）与故障注入矩阵 |
+| 电流环闭环带宽 | **604.2 Hz** / PM **83.9°** | 24 V 锁轴 14 点片内扫频；分段 ZOH 模型 636.0 Hz（幅值 RMSE 0.17 dB，相位 RMSE 2.04°） |
+| +1 A 电流阶跃超调 | **3.47%**（上升 **0.55 ms**） | 指令电流死区前馈 + 实测 R/L 重算 PI（由 12.58% 降至此，模型 RMSE 0.0184 A） |
+| 含慢环全 ISR 脉宽 | **max 28.00 µs**（P99 **25.96 µs**） | 逻辑分析仪采 PB9 884,757 拍（`< 50 µs`，0 超时）；快环 TRGO2 到写 CCR 峰值 **14.51 µs** |
+| CAN 20 轮往返定位 | 误差 **≤ 0.010 rad**（第 2 遍 **0.008 rad**） | 24 V 裸轴，500 kbps / 200 Hz，两端极差 **≤ 0.008 rad**，自身编码器反馈，0 丢帧 |
+| 双板高负载急停延迟 | **max 383.7 µs**（P50 **237.9 µs**） | G0B1 ↔ G431 75～80% 负载 30/30 轮（`≤ 1 ms`，入槽到 `MOE=0` 上界，0 错帧） |
 
-## 四个代表性实机调试案例
+## 公开工程
 
-1. **死区补偿导致零电流自激**：初版按实测电流决定补偿方向，在过零斜坡区等效引入负电阻引发自激（偏差 `-0.17 A`）。改为指令电流纯前馈并按阶跃积分辨识相电感（实测 `350 µH` vs 标称 `80 µH`）重整定 PI，锁轴 +1 A 超调由 **12.58%** 降至 **3.47%**。[阶跃波形](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/images/m3_step_dt_comp.svg) · [扫频伯德图](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/images/m3_current_bode.svg)
-2. **反汇编定位快环超时，CCMRAM 压回预算**：接入速度环后 `TRGO2 → CCR` 峰值升至 `15.75 µs`。查 `.map` 与反汇编定位 Flash 跨区调用与 64 位软除法，合并单次 Cody-Waite 正余弦并将热路径迁入零等待 CCMRAM，速度闭环峰值降至 **13.48 µs**；接入位置环与 CAN 满载后仍稳守 **14.06～14.51 µs**（硬线 `< 23.2 µs`，超时 **0 次**）。
-3. **42EM64 齿槽效应与 40 Hz 极限环四轮整定**：裸轴齿槽与静摩擦吃掉 `0.22～0.25 A`，软刚度会卡滞弹射，拉高刚度后在贴近 `35.66 Hz` 速度低通处激发 `40 Hz` 微幅极限环。经四轮系统整定后，连续 20 轮往返误差收敛至 **0.008～0.010 rad**、极差 **0.006～0.008 rad**。[20 轮误差图](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/images/m5_pos_repeat_20cycles.svg)
-4. **FDCAN 硬件 TX FIFO 滞留帧与原子急停顺序戳**：物理拔线测试中发现 STM32G4 3 槽硬件 TX FIFO 自动重传会在重连首窗先吐出 3 帧断线前旧帧，且高优安全帧先消费时可能被积压旧使能逆序覆写。在固件侧引入独立 `0x000` 原子槽与全局接收顺序戳（`rx_order_seq`），彻底阻断旧帧跨安全边界生效并实测拔线 2 s 零自动重启。
+| 项目 | 硬件与分层 | 已实测进展与边界 |
+| --- | --- | --- |
+| [**foc-joint-servo**](https://github.com/liucoder317/foc-joint-servo) | `STM32G431CBU6` + `FD6288T` + `42EM64` + `KTH7823`（SPI + ABZ）+ `SIT1050T`；`foc/`、`servo/` 与 `can_proto/` 零 HAL 纯 C，非 MCSDK | **v1.0 24 V 裸轴验收完成**：20 kHz 电流环、1 kHz 速度/位置串级闭环、500 kbps CAN、急停与拔线锁存 `0x0C`；**138/138** 主机单测 + Cppcheck 0 告警；带载惯量与 v2.0 摆臂 Kt 标定/MIT 阻抗待测。[3D 装配评审（方案模型）](https://liucoder317.github.io/demos/foc-joint-review.html) |
+| [**can-motion-hub**](https://github.com/liucoder317/can-motion-hub) | `STM32G0B1`（FreeRTOS + `FDCAN1 TX Queue`）+ `G431` 伺服从站 + `F405`（`TMC2209` + `MT6701` + 隔离 CAN）；共享 `common/can_proto/` | **G0B1 ↔ G431 双板高负载实测通过**：390,297 帧稳态零溢出、编码器故障跨板急停、主站重启 6 ms 同步锁存、75～80% 负载 30 轮急停 max 383.7 µs、**34/34** 主机单测；F405 既有步进闭环（20 mm / 6600 Hz）与早期隔离 CAN 双板（60.1 Ω）已验，新从站接入、三板联调及受控 Bus-Off 待完成。[3D 拓扑评审（方案模型）](https://liucoder317.github.io/demos/can-3board-review.html) |
 
-## 工程路线与下一阶段
+## 四个实机排障案例
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/roadmap-dark.svg">
-  <img alt="M0 至 M5 已完成 24 V 裸轴台架验证，下一阶段推进双法 Kt 标定、20 kHz MIT 阻抗与三板 CAN 联调。" src="assets/roadmap-light.svg" width="100%">
-</picture>
+1. **死区补偿引发零电流自激，电感辨识后重算 PI**：初版按实测电流判向做死区补偿，在过零斜坡区向电流环引入约 `-3.7 Ω` 负电阻，导致零指令拉偏 `-0.17 A`；且按手册 `80 µH` 整定超调达 `12.58%`。改为指令电流前馈并通过 8 点 I-V 拟合与阶跃积分辨识实板参数（`R_eff = 0.317 Ω`、`V_dead = 0.29 V`、`L_eff ≈ 350 µH`）重算 PI 后，零点回到 `±0.01 A`，+1 A 阶跃超调降至 **3.47%**、上升 **0.55 ms**。[阶跃对标图](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/images/m3_step_dt_comp.svg) · [扫频伯德图](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/images/m3_current_bode.svg)
+2. **反汇编定位快环耗时瓶颈，迁入 CCMRAM 守住预算**：接入速度环后，ADC 触发到写完三路 CCR 峰值涨至 `15.75 µs`。核对 `.map` 与反汇编定位到 Flash 跨区跳转与 64 位软件除法，改用 Cody-Waite 多项式单次同算正余弦并将快环核心函数和硬件 Break 中断迁入零等待 CCMRAM。速度闭环峰值降至 **13.48 µs**，接入位置环与 CAN 200 Hz 后峰值 **14.51 µs**（`< 23.2 µs`）；双板联调逻辑分析仪采 PB9 含慢环全 ISR 884,757 拍最大 **28.00 µs**（`< 50 µs`，0 超时）。
+3. **42EM64 齿槽效应与 40 Hz 位置极限环四轮整定**：裸轴齿槽与静摩擦吃掉 `0.22～0.25 A`，低刚度时冲破齿槽后欠阻尼弹射，提高刚度后环路穿越贴近 `35.66 Hz` 速度滤波相移区，在行程两端激发 `40 Hz` 振荡。经四轮调整速度 PI 与位置增益后消除，20 轮 CAN 往返误差收敛至 **0.008～0.010 rad**、极差 **≤ 0.008 rad**。[20 轮误差图](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/images/m5_pos_repeat_20cycles.svg)
+4. **FDCAN 硬件滞留旧帧、急停顺序戳与故障代次防误启动**：物理拔线重连后，STM32G4 3 槽硬件发送 FIFO 滞留并吐出 3 帧断线前旧帧；软件侧普通队列与安全通道缺少全局先后序，主站清故障还存在残留旧使能指令误启动的 ABA 风险。从站改用 TX Queue 为故障帧留槽，为 `0x000` 急停建独立接收槽并配单调顺序戳（`rx_order_seq`）；主站以单调故障代次（`fault_gen`）绑定极短 PRIMASK 临界区。实测拔线复通 2 s 未自动重启，双板高负载 30 轮急停与两步解锁 0 误放行。
 
-- **已收官（v1.0）**：`foc-joint-servo` 20 kHz 电流环、1 kHz 速度/位置串级闭环、500 kbps 经典 CAN、急停/拔线锁存与 121 项主机单测。
-- **下一阶段（进行中）**：① `foc-joint-servo` v2.0 双向匀速扫描作差 + 反电动势双方法 Kt 标定（目标偏差 `≤ 5%`）、Flash 齿槽/摩擦补偿表、20 kHz ABZ-PLL + 力矩域 MIT 阻抗与重力补偿；② `can-motion-hub` 三板（G0B1 + G431 + F405）70～80% 负载急停延迟分布与故障注入矩阵。
+## 阶段进度与下一阶段
 
-## 工具链与验证方法
+| 阶段 | 状态 | 内容 |
+| --- | --- | --- |
+| `foc-joint-servo` M0～M5（v1.0） | 已实测 | 20 kHz 电流环、参数辨识与片内扫频、CCMRAM 优化、1 kHz 速度/位置闭环、500 kbps CAN、急停与拔线锁存、138 项单测 |
+| `can-motion-hub` M1 双板联调 | 已实测 | G0B1 FreeRTOS + TX Queue 主站、39 万帧稳态、跨板急停与冷启动 6 ms 同步锁存、75～80% 负载 30 轮急停 max 383.7 µs、34 项单测 |
+| `can-motion-hub` M2 三板接入 | 进行中 | F405 按共享协议净室编写并上板，三板通电联调、100～1000 轮双轴高负载急停分布、限能夹具受控 Bus-Off |
+| `foc-joint-servo` v2.0 | 筹备中 | 双向扫描 + 反电动势双法 Kt 标定（目标偏差 ≤ 5%）、Flash 齿槽/摩擦补偿表、ABZ-PLL 与力矩域 MIT 阻抗控制 |
 
-- **固件与主机测试**：C11、STM32CubeMX、Keil MDK (AC6)、MinGW GCC 主机单测、Cppcheck 静态分析、FreeRTOS。
-- **台架采证**：24 MHz 逻辑分析仪核对 PWM/死区/ADC 采样与中断时序，PCAN-USB + Python 自动化脚本复核重复定位、超时与故障锁存，UART 录波与离散模型对标。
+## 工业背景与验证工具
+
+- **研发背景**：3 年伺服与步进驱动器嵌入式软件研发经验（STM32 / C / FreeRTOS），独立负责故障保护与报警状态机、磁编码器接口与零位校准、串口/总线状态字映射；参与互补 PWM 与功率级保护验证、台架排障、CANopen / EtherCAT 主从站联调及试产量产产测导入。
+- **工程与采证工具**：C11、Keil MDK（AC6 / ARMCC）、STM32CubeMX、MinGW GCC 主机单测、Cppcheck、Python 数据复算与绘图脚本、24 MHz 逻辑分析仪、PCAN-USB、VOFA+ 与限流电源。
