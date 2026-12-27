@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="218" viewBox="0 0 880 218" role="img" aria-labelledby="t d">
-<title id="t">liucoder317 · 嵌入式软件工程师（电机控制与机器人关节伺服）</title>
-<desc id="d">深圳，3 年伺服与步进驱动器研发背景。STM32G431 纯 C 有感 FOC 电流环 14 点片内扫频带宽 604.2 Hz，反推开环相位裕度 83.9°。</desc>
+<title id="t">liucoder317 · 嵌入式软件工程师（电机控制与具身机器人关节伺服）</title>
+<desc id="d">深圳，3 年机器人关节及工业伺服/步进驱动器研发背景。STM32G431 纯 C 有感 FOC 电流环 14 点片内扫频带宽 604.2 Hz，反推开环相位裕度 83.9°。</desc>
 <style>.sans{font-family:'HarmonyOS Sans SC','PingFang SC','Microsoft YaHei','Segoe UI',sans-serif}.mono{font-family:'Cascadia Code','JetBrains Mono',Consolas,'SFMono-Regular',monospace}</style>
 <rect x=".5" y=".5" width="879" height="217" rx="4" fill="#FFFFFF" stroke="#D8E0E8"/>
 <rect x="0" y="0" width="4" height="218" fill="#0F5C66"/>
 <text x="30" y="48" class="mono" font-size="32" font-weight="700" letter-spacing="-0.8" fill="#0F172A">liucoder317</text>
-<text x="30" y="76" class="sans" font-size="16" font-weight="600" fill="#0F5C66">嵌入式软件工程师 · 电机控制 / 机器人关节伺服</text>
-<text x="30" y="106" class="sans" font-size="13" fill="#3B4A5A">深圳 · 3 年伺服与步进驱动器研发背景</text>
+<text x="30" y="76" class="sans" font-size="16" font-weight="600" fill="#0F5C66">嵌入式软件工程师 · 电机控制 / 具身机器人关节伺服</text>
+<text x="30" y="106" class="sans" font-size="13" fill="#3B4A5A">深圳 · 3 年机器人关节及工业伺服/步进驱动器研发</text>
 <text x="30" y="126" class="sans" font-size="12" fill="#526375">STM32 / 功率级保护 / CANopen &amp; EtherCAT 联调 / 产测导入</text>
 <line x1="30" y1="146" x2="454" y2="146" stroke="#D8E0E8" stroke-width="1"/>
-<text x="30" y="170" class="sans" font-size="12.5" fill="#0F172A"><tspan class="mono" font-weight="600" fill="#0F5C66">foc-joint-servo</tspan>　G431 纯 C 三环 FOC + Classic CAN 500 kbps</text>
-<text x="30" y="192" class="sans" font-size="12.5" fill="#0F172A"><tspan class="mono" font-weight="600" fill="#0F5C66">can-motion-hub</tspan>　G0B1 FreeRTOS 多轴中枢（双板高负载实测）</text>
+<text x="30" y="170" class="sans" font-size="12.5" fill="#0F172A"><tspan class="mono" font-weight="600" fill="#0F5C66">foc-joint-servo</tspan>　G431 单关节 FOC 伺服（604.2 Hz 实测）</text>
+<text x="30" y="192" class="sans" font-size="12.5" fill="#0F172A"><tspan class="mono" font-weight="600" fill="#0F5C66">can-motion-hub</tspan>　G0B1 三板 CAN 运控（100 轮急停实测）</text>
 <rect x="484" y="16" width="376" height="186" rx="3" fill="#F6F8FA" stroke="#D8E0E8"/>
 <text x="500" y="37" class="sans" font-size="12.5" font-weight="600" fill="#0F172A">电流环 14 点片内扫频（24 V 锁轴）</text>
 <text x="844" y="37" text-anchor="end" class="sans" font-size="11.5" font-weight="600" fill="#156D43">台架实测</text>
