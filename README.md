@@ -14,26 +14,26 @@
 
 ## 核心实测摘要
 
-| 指标 | 实测结果 | 工况与边界 |
+| 指标 | 实测结果 | 工况与口径 |
 | --- | --- | --- |
-| 电流环带宽 | **604.2 Hz** / PM **83.9°** | 24 V 锁轴 14 点片内扫频（分段 ZOH 模型 636.0 Hz，RMSE 0.17 dB） |
-| 电流阶跃 | 超调 **3.47%** / 上升 **0.55 ms** | +1 A 阶跃，死区前馈 + 实测 R/L 后从 12.58% 降到 3.47% |
-| 中断与快环 | 全 ISR **max 28.08 µs** / 快环 **14.51 µs** | PB9 399 万拍 0 超时（`< 50 µs`）；TRGO2→CCR 余量 `8.69 µs` |
-| 高负载急停 | G431 **400.2 µs** / F405 **380.2 µs** | 三板 75～80% 负载 100/100 轮（`≤ 1 ms`，0 错帧 0 跳号） |
+| 电流环带宽 | **604.2 Hz** · PM **83.9°** | 24 V 锁轴 14 点片内扫频，分段 ZOH 模型幅值 RMSE 0.17 dB |
+| 阶跃与齿槽抑振 | 阶跃超调 **3.47%** · 齿槽 RMS 降 **71.55% / 74.67%** | 死区前馈 + 实测 R/L；±2.0 rad/s 256 点谐波表回填 Flash |
+| 中断与快环 | 全 ISR **max 28.08 µs** · 快环 **14.51 µs** | 399 万拍 0 超时（< 50 µs）；CCMRAM 迁入后余量 8.69 µs |
+| 高负载双轴急停 | G431 **max 400.2 µs** · F405 **max 380.2 µs** | 三板 75～80% 负载 100/100 轮（≤ 1 ms），0 错帧 0 跳号 |
 
 ## 公开工程
 
-### [foc-joint-servo](https://github.com/liucoder317/foc-joint-servo) · 具身机器人单关节 PMSM 伺服驱动器（v1.0 已实测）
+### [foc-joint-servo](https://github.com/liucoder317/foc-joint-servo) · 具身机器人单关节 PMSM 伺服驱动器
 
-- **定位与架构**：面向单关节伺服原型的 `STM32G431` 手写纯 C 固件（不依赖 ST MCSDK），20 kHz 裸机电流环 + 1 kHz 速度/位置串级闭环，算法与协议层与外设解耦，主机端 `138/138` GCC 单测 + Cppcheck 零告警。
-- **风险收敛与实测**：指令电流死区前馈消除过零自激，实测参数重算 PI 将 +1 A 超调压至 **3.47%**；快环迁入 CCMRAM 压缩耗时；24 V 裸轴 CAN 500 kbps / 200 Hz 20 轮往返误差 **≤ 0.010 rad**（自身编码器反馈，0 丢帧）。
-- **边界与入口**：当前为 24 V 裸轴空载实测，带载惯量与 v2.0 双法 Kt 标定 / MIT 阻抗待测；[完整日志](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/test-log.md) · [FOC 时序交互台](https://liucoder317.github.io/demos/foc-svpwm-timing-lab.html) · [3D 装机模型（方案示意）](https://liucoder317.github.io/demos/foc-joint-review.html)。
+- **定位与架构**：`STM32G431` 纯 C 手写有感三环 FOC 固件（不依赖 ST MCSDK），20 kHz 裸机电流环 + 1 kHz 速度/位置串级闭环，算法与协议层零 HAL 解耦，主机端 **325/325** GCC 单测 + Cppcheck 零告警 + Keil AC6 0E/0W。
+- **算法与实测**：指令电流死区前馈 + 实测 R/L 整定将 +1 A 超调压至 **3.47%**；256 点齿槽/库仑摩擦前馈使速度周期 RMS 降 **71.55% / 74.67%**；完成反电动势法（**0.028368 N·m/A**，R² = 0.9999992）与摆臂作差法双法 Kt 标定；CAN 500 kbps / 200 Hz 20 轮往返误差 **≤ 0.010 rad**（24 V 裸轴自持编码器，0 丢帧）。
+- **边界与入口**：运动环路为 24 V 裸轴空载实测，摆臂与 BEMF 跨法系统差（`-4.47%～-6.03%`）待独立表计核校电流增益，MIT 阻抗与大惯量带载归入 v2.0；[完整日志](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/test-log.md) · [FOC 时序交互台](https://liucoder317.github.io/demos/foc-svpwm-timing-lab.html) · [3D 装机模型](https://liucoder317.github.io/demos/foc-joint-review.html)。
 
-### [can-motion-hub](https://github.com/liucoder317/can-motion-hub) · 异构多轴 CAN 运动控制与安全联锁中枢（三板联调已实测）
+### [can-motion-hub](https://github.com/liucoder317/can-motion-hub) · 异构多轴 CAN 运动控制与安全联锁中枢
 
-- **定位与架构**：`STM32G0B1`（FreeRTOS 三任务）主站统一调度旋转关节伺服（`G431`）与隔离闭环步进滑台（`F405`），两仓逐字节共用 `common/can_proto/` 协议与精简六态机；9 套主机 C 测试、Cppcheck 23 单元与双板 Keil `0E/0W` 全过。
-- **风险收敛与实测**：发送槽给 `0x000` 急停留专用位并配合 `fault_gen` 与 `rx_order_seq` 杜绝残留使能误启；75～80% 负载 100/100 轮双轴急停 `≤ 400.2 / 380.2 µs`；双向断电跨板锁存、主站停跳独立 `0x0C` 与冷重启 `6 ms` 同步锁存全过。
-- **边界与入口**：功能级急停（非 SIL/PL STO），三板共 24 V 分线器按共参考地（`1.3 Ω`）记录，受控 Bus-Off 短接延后至限能夹具；[三板日志](https://github.com/liucoder317/can-motion-hub/blob/main/docs/test-log.md) · [3D 拓扑模型（方案示意）](https://liucoder317.github.io/demos/can-3board-review.html)。
+- **定位与架构**：`STM32G0B1`（FreeRTOS 三任务）主站统一调度旋转关节伺服（`G431`）与隔离闭环步进滑台（`F405`），两仓逐字节共用 `common/can_proto/` 协议与精简六态机；9 套主机 C 单测、Cppcheck 23 单元与双板 Keil `0E/0W` 全过。
+- **抢占与安全实测**：`FDCAN1` TX Queue 为 `0x000` 急停留专用槽，配合 `fault_gen` 防 ABA 误启；75～80% 负载 100/100 轮双轴急停 **≤ 400.2 / 380.2 µs**，同步测得 G431 399 万拍全 ISR **max 28.08 µs**；双向断电跨板锁存、主站停跳独立 `0x0C` 与冷重启 **6 ms** 同步锁存全过。
+- **边界与入口**：功能级急停（非 SIL/PL STO），三板共 24 V 分线器按共参考地（1.3 Ω）口径记录，受控 Bus-Off 物理短接延后至限能夹具；[三板日志](https://github.com/liucoder317/can-motion-hub/blob/main/docs/test-log.md) · [3D 拓扑模型](https://liucoder317.github.io/demos/can-3board-review.html)。
 
 ## 排障案例与工业背景
 
