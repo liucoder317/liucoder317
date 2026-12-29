@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="34" viewBox="0 0 208 34" role="img" aria-label="台架原始实测日志">
+  <rect x="0.5" y="0.5" width="207" height="33" rx="17" fill="#161B22" stroke="#30363D"/>
+  <circle cx="22" cy="17" r="9.5" fill="#56D364" opacity="0.14"/>
+  <g transform="translate(15,10)" fill="none" stroke="#56D364" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11.5h10M3.5 9V6.5M7 9V3.5M10.5 9V5"/></g>
+  <text x="39" y="21.5" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#E6EDF3">台架原始实测日志</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="34" viewBox="0 0 208 34" role="img" aria-label="多轴 CAN 中枢仓库">
+  <rect x="0.5" y="0.5" width="207" height="33" rx="17" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <circle cx="22" cy="17" r="9.5" fill="#9C4A12" opacity="0.14"/>
+  <g transform="translate(15,10)" fill="none" stroke="#9C4A12" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5L3 8h4l-1 4.5L11 6H7z"/></g>
+  <text x="39" y="21.5" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#0F172A">多轴 CAN 中枢仓库</text>
+</svg>

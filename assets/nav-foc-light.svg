@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="34" viewBox="0 0 208 34" role="img" aria-label="单关节 FOC 伺服仓库">
+  <rect x="0.5" y="0.5" width="207" height="33" rx="17" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <circle cx="22" cy="17" r="9.5" fill="#0F5C66" opacity="0.14"/>
+  <g transform="translate(15,10)" fill="none" stroke="#0F5C66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><path d="M5.5 1v2M8.5 1v2M5.5 11v2M8.5 11v2M1 5.5h2M1 8.5h2M11 5.5h2M11 8.5h2"/></g>
+  <text x="39" y="21.5" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#0F172A">单关节 FOC 伺服仓库</text>
+</svg>

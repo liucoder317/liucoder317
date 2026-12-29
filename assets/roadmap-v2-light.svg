@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="122" viewBox="0 0 880 122" role="img" aria-label="双仓工程交付路线图">
+  <rect x="0.5" y="0.5" width="879" height="121" rx="10" fill="#FFFFFF" stroke="#DCE4EE"/>
+  <text x="22" y="29" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0F172A">双仓台架验证与演进路线</text>
+  <rect x="656" y="14" width="202" height="22" rx="11" fill="#E8F6EE" stroke="#B8E4CA"/>
+  <text x="757" y="28.5" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#146C43">6 大里程碑实测收官 · v2.0 推进中</text>
+  <line x1="68" y1="62" x2="678" y2="62" stroke="#146C43" stroke-width="2.6"/>
+  <line x1="678" y1="62" x2="804" y2="62" stroke="#CBD5E1" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <circle cx="68" cy="62" r="11" fill="#146C43"/>
+  <path d="M63.5 62.2l3 3 5.5-5.8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="68" y="91" text-anchor="middle" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="11.5" font-weight="700" fill="#0F172A">M1–M2</text>
+  <text x="68" y="108" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="10.2" fill="#64748B">PWM/保护/开环</text>
+  <circle cx="190" cy="62" r="11" fill="#146C43"/>
+  <path d="M185.5 62.2l3 3 5.5-5.8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="190" y="91" text-anchor="middle" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="11.5" font-weight="700" fill="#0F172A">M3</text>
+  <text x="190" y="108" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="10.2" fill="#64748B">辨识与604Hz扫频</text>
+  <circle cx="312" cy="62" r="11" fill="#146C43"/>
+  <path d="M307.5 62.2l3 3 5.5-5.8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="312" y="91" text-anchor="middle" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="11.5" font-weight="700" fill="#0F172A">M4</text>
+  <text x="312" y="108" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="10.2" fill="#64748B">速度环/CCMRAM</text>
+  <circle cx="434" cy="62" r="11" fill="#146C43"/>
+  <path d="M429.5 62.2l3 3 5.5-5.8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="434" y="91" text-anchor="middle" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="11.5" font-weight="700" fill="#0F172A">M5</text>
+  <text x="434" y="108" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="10.2" fill="#64748B">位置环/CAN 20轮</text>
+  <circle cx="556" cy="62" r="11" fill="#146C43"/>
+  <path d="M551.5 62.2l3 3 5.5-5.8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="556" y="91" text-anchor="middle" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="11.5" font-weight="700" fill="#0F172A">标定</text>
+  <text x="556" y="108" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="10.2" fill="#64748B">齿槽前馈与Kt双法</text>
+  <circle cx="678" cy="62" r="11" fill="#146C43"/>
+  <path d="M673.5 62.2l3 3 5.5-5.8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="678" y="91" text-anchor="middle" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="11.5" font-weight="700" fill="#0F172A">三板</text>
+  <text x="678" y="108" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="10.2" fill="#64748B">100轮急停与互锁</text>
+  <circle cx="804" cy="62" r="11" fill="#F8FAFC" stroke="#0052D9" stroke-width="2" stroke-dasharray="3 2"/>
+  <circle cx="804" cy="62" r="3.5" fill="#0052D9"/>
+  <text x="804" y="91" text-anchor="middle" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="11.5" font-weight="700" fill="#0052D9">v2.0</text>
+  <text x="804" y="108" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="10.2" fill="#64748B">MIT阻抗与计量核校</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="184" viewBox="0 0 880 184" role="img" aria-label="核心技术栈与工程验证矩阵">
+  <rect x="0.5" y="0.5" width="879" height="183" rx="10" fill="#FFFFFF" stroke="#DCE4EE"/>
+  <rect x="14" y="14" width="276" height="156" rx="8" fill="#F8FAFC" stroke="#DCE4EE"/>
+  <rect x="26" y="26" width="144" height="24" rx="12" fill="#EAF1FB" stroke="#C3D9F8"/>
+  <text x="98" y="42" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0052D9">电机控制与辨识建模</text>
+  <circle cx="32" cy="70" r="2.5" fill="#0052D9"/>
+  <text x="41" y="74" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.2" fill="#334155">有感三环 FOC · SVPWM · 电压圆抗饱和</text>
+  <circle cx="32" cy="95" r="2.5" fill="#0052D9"/>
+  <text x="41" y="99" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.2" fill="#334155">R/L 与死区辨识 · 指令电流死区前馈</text>
+  <circle cx="32" cy="120" r="2.5" fill="#0052D9"/>
+  <text x="41" y="124" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.2" fill="#334155">片内 FRA 扫频 · 分段 ZOH 离散建模</text>
+  <circle cx="32" cy="145" r="2.5" fill="#0052D9"/>
+  <text x="41" y="149" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.2" fill="#334155">256 点齿槽/摩擦前馈 · 双法 Kt 标定</text>
+  <rect x="302" y="14" width="276" height="156" rx="8" fill="#F8FAFC" stroke="#DCE4EE"/>
+  <rect x="314" y="26" width="144" height="24" rx="12" fill="#E6F4F5" stroke="#B2D8DC"/>
+  <text x="386" y="42" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0F5C66">MCU 硬实时与工业总线</text>
+  <circle cx="320" cy="70" r="2.5" fill="#0F5C66"/>
+  <text x="329" y="74" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.2" fill="#334155">STM32 G4 / F4 / G0 · 互补 PWM / 双 ADC</text>
+  <circle cx="320" cy="95" r="2.5" fill="#0F5C66"/>
+  <text x="329" y="99" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.2" fill="#334155">20 kHz 裸机快环 · .map/反汇编迁 CCMRAM</text>
+  <circle cx="320" cy="120" r="2.5" fill="#0F5C66"/>
+  <text x="329" y="124" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.2" fill="#334155">FreeRTOS 确定性调度 · 临界区防 ABA 锁存</text>
+  <circle cx="320" cy="145" r="2.5" fill="#0F5C66"/>
+  <text x="329" y="149" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.2" fill="#334155">Classic CAN 高负载急停 · CANopen / EtherCAT</text>
+  <rect x="590" y="14" width="276" height="156" rx="8" fill="#F8FAFC" stroke="#DCE4EE"/>
+  <rect x="602" y="26" width="144" height="24" rx="12" fill="#E8F6EE" stroke="#B8E4CA"/>
+  <text x="674" y="42" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#146C43">量产排障与工程化门禁</text>
+  <circle cx="608" cy="70" r="2.5" fill="#146C43"/>
+  <text x="617" y="74" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.2" fill="#334155">3 年伺服/步进量产研发 · 故障状态机</text>
+  <circle cx="608" cy="95" r="2.5" fill="#146C43"/>
+  <text x="617" y="99" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.2" fill="#334155">示波器 / 逻辑分析仪波形根因定位</text>
+  <circle cx="608" cy="120" r="2.5" fill="#146C43"/>
+  <text x="617" y="124" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.2" fill="#334155">零 HAL 纯 C 分层 · GCC Mock 325 单测</text>
+  <circle cx="608" cy="145" r="2.5" fill="#146C43"/>
+  <text x="617" y="149" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.2" fill="#334155">Cppcheck 静态扫描 · Python 复算 · EOL 自检</text>
+</svg>

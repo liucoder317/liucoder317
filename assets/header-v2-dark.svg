@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="246" viewBox="0 0 880 246" role="img" aria-label="liucoder317 嵌入式软件工程师 电机控制与具身机器人关节伺服">
+  <defs>
+    <linearGradient id="topgrad_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0052D9"/>
+      <stop offset="52%" stop-color="#0F5C66"/>
+      <stop offset="100%" stop-color="#146C43"/>
+    </linearGradient>
+    <clipPath id="clip_hdr_dark"><rect x="0.5" y="0.5" width="879" height="245" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip_hdr_dark)">
+    <rect x="0.5" y="0.5" width="879" height="245" rx="12" fill="#0D1117" stroke="#30363D"/>
+    <rect x="0" y="0" width="880" height="4" fill="url(#topgrad_dark)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="879" height="245" rx="12" fill="none" stroke="#30363D"/>
+
+  <!-- Status pill -->
+  <rect x="28" y="24" width="318" height="24" rx="12" fill="#112B1E" stroke="#1F5E3B"/>
+  <circle cx="42" cy="36" r="4" fill="#56D364"/>
+  <text x="53" y="40" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#56D364">深圳 · 3 年量产电驱研发 · 开源台架全项实测</text>
+
+  <!-- Title & handle -->
+  <text x="28" y="88" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="34" font-weight="700" letter-spacing="-0.8" fill="#F0F6FC">liucoder317</text>
+  <rect x="256" y="65" width="114" height="24" rx="12" fill="#161B22" stroke="#30363D"/>
+  <text x="313" y="81" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#8B949E">电机控制 / 关节伺服</text>
+
+  <text x="28" y="118" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#56D4DD">嵌入式软件工程师 · 具身机器人关节伺服与多轴实时运控</text>
+  <text x="28" y="144" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12.5" fill="#C9D1D9">纯 C 手写 20 kHz 有感三环 FOC · FreeRTOS 三板 CAN 安全联锁</text>
+  <text x="28" y="164" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#8B949E">零 HAL 分层 · 功率级波形排障 · CANopen / EtherCAT 联调 · EOL 产测</text>
+
+  <!-- 4 JD pills -->
+  <rect x="28" y="188" width="96" height="26" rx="13" fill="#12243D" stroke="#244D85"/>
+  <text x="76" y="205" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#79C0FF">有感三环 FOC</text>
+
+  <rect x="132" y="188" width="102" height="26" rx="13" fill="#102A2E" stroke="#1E5B63"/>
+  <text x="183" y="205" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#56D4DD">FreeRTOS 调度</text>
+
+  <rect x="242" y="188" width="110" height="26" rx="13" fill="#2E1E0F" stroke="#6B421B"/>
+  <text x="297" y="205" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#F0B45A">Classic CAN 急停</text>
+
+  <rect x="360" y="188" width="102" height="26" rx="13" fill="#112B1E" stroke="#1F5E3B"/>
+  <text x="411" y="205" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#56D364">325 项 Mock 单测</text>
+
+  <!-- Right panel: Measured 14-pt FRA Bode plot -->
+  <rect x="484" y="22" width="372" height="202" rx="10" fill="#161B22" stroke="#30363D"/>
+  <text x="500" y="45" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#F0F6FC">电流环 14 点片内 FRA 扫频</text>
+  <rect x="768" y="31" width="74" height="20" rx="10" fill="#112B1E" stroke="#1F5E3B"/>
+  <text x="805" y="44.5" text-anchor="middle" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#56D364">24V 锁轴实测</text>
+
+  <!-- Grid -->
+  <line x1="590.7" y1="64" x2="590.7" y2="164" stroke="#21262D" stroke-width="0.9"/>
+  <line x1="726.5" y1="64" x2="726.5" y2="164" stroke="#21262D" stroke-width="0.9"/>
+  <line x1="785.0" y1="64" x2="785.0" y2="164" stroke="#21262D" stroke-width="0.9"/>
+  <line x1="532" y1="78.3" x2="840" y2="78.3" stroke="#30363D" stroke-width="1"/>
+  <line x1="532" y1="99.7" x2="840" y2="99.7" stroke="#F0B45A" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="532" y1="121.1" x2="840" y2="121.1" stroke="#21262D" stroke-width="0.9"/>
+  <line x1="532" y1="164" x2="840" y2="164" stroke="#3D444D" stroke-width="1"/>
+
+  <text x="525" y="81.8" text-anchor="end" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="10" fill="#8B949E">0</text>
+  <text x="525" y="103.2" text-anchor="end" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="10" font-weight="700" fill="#F0B45A">-3</text>
+  <text x="525" y="124.6" text-anchor="end" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="10" fill="#8B949E">-6</text>
+  <text x="525" y="167.5" text-anchor="end" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="10" fill="#8B949E">-12</text>
+  <text x="502" y="62" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="9.5" fill="#8B949E">dB</text>
+  <text x="532" y="179" text-anchor="middle" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="9.5" fill="#8B949E">50</text>
+  <text x="590.7" y="179" text-anchor="middle" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="9.5" fill="#8B949E">100</text>
+  <text x="726.5" y="179" text-anchor="middle" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="9.5" fill="#8B949E">500</text>
+  <text x="785.0" y="179" text-anchor="middle" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="9.5" fill="#8B949E">1k</text>
+  <text x="838" y="179" text-anchor="middle" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="9.5" fill="#8B949E">2kHz</text>
+
+  <line x1="742.5" y1="64" x2="742.5" y2="164" stroke="#F0B45A" stroke-width="1" stroke-dasharray="3 3"/>
+  <polyline fill="none" stroke="#6E7681" stroke-width="1.5" stroke-dasharray="5 3" points="532.0,78.7 552.0,78.8 571.5,79.1 591.0,79.5 610.5,80.0 630.0,80.8 649.5,82.0 669.0,83.6 688.5,86.0 708.0,89.4 727.5,94.1 742.5,99.0 747.0,100.5 766.5,108.6 786.0,118.2 805.5,129.3 825.0,141.5 840.0,154.5"/>
+  <polyline fill="none" stroke="#56D4DD" stroke-width="2.2" stroke-linejoin="round" points="532.0,79.0 571.8,79.9 590.7,80.4 630.5,82.3 649.4,83.5 668.3,85.4 708.0,90.8 726.5,94.8 745.4,100.6 766.3,108.3 785.0,116.7 803.9,127.2 824.8,140.6 840.0,152.3"/>
+  <circle cx="742.5" cy="99.7" r="4.2" fill="#F0B45A" stroke="#0D1117" stroke-width="1.4"/>
+  <text x="733" y="122" text-anchor="end" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="11" font-weight="700" fill="#F0B45A">-3 dB: 604.2 Hz</text>
+  <text x="733" y="137" text-anchor="end" font-family="Cascadia Code, JetBrains Mono, Consolas, Microsoft YaHei, monospace" font-size="10" fill="#8B949E">PM 83.9° · 模型 636 Hz</text>
+  <text x="500" y="206" font-family="HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#8B949E">实线=片内扫频实测 · 虚线=分段 ZOH 模型（RMSE 0.17 dB）</text>
+</svg>
