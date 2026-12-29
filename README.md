@@ -30,7 +30,7 @@
 <tr>
 <td width="50%" valign="top">
 
-**[`foc-joint-servo`](https://github.com/liucoder317/foc-joint-servo)** · 单关节算法与硬实时深水区
+**[`foc-joint-servo`](https://github.com/liucoder317/foc-joint-servo)** · 单关节算法与硬实时深水区 [![Host CI](https://github.com/liucoder317/foc-joint-servo/actions/workflows/ci.yml/badge.svg)](https://github.com/liucoder317/foc-joint-servo/actions/workflows/ci.yml)
 
 <img src="assets/badge-arch.svg" alt="架构规划" height="18" valign="middle"> 脱离 ST MCSDK 在 `STM32G431` 手写 **20 kHz 裸机电流环 + 1 kHz 速位三环 FOC**；算法、状态机与 CAN 协议零 HAL 解耦，主机 **325/325 单测 + Cppcheck 0W**。<br><br>
 <img src="assets/badge-risk.svg" alt="风险收敛" height="18" valign="middle"> 指令电流死区前馈消除过零自激，256 点齿槽/摩擦谐波表回填 Flash；反汇编清热点迁入 **CCMRAM** 稳住 20 kHz 节拍。<br><br>
@@ -40,7 +40,7 @@
 </td>
 <td width="50%" valign="top">
 
-**[`can-motion-hub`](https://github.com/liucoder317/can-motion-hub)** · 多轴实时总线与安全联锁架构
+**[`can-motion-hub`](https://github.com/liucoder317/can-motion-hub)** · 多轴实时总线与安全联锁架构 [![Host CI](https://github.com/liucoder317/can-motion-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/liucoder317/can-motion-hub/actions/workflows/ci.yml)
 
 <img src="assets/badge-arch.svg" alt="架构规划" height="18" valign="middle"> `STM32G0B1`（**FreeRTOS 三任务**）主站编排旋转 FOC（`G431`）与隔离 **闭环步进**（`F405`），双仓逐字节共用 `common/can_proto/` 协议与精简六态机；**9 套主机单测 + 双板 0W**。<br><br>
 <img src="assets/badge-risk.svg" alt="风险收敛" height="18" valign="middle"> `FDCAN TX Queue` 给 `0x000` 急停留专用槽；极短关中断临界区绑定单调故障代次 `fault_gen` **防 ABA 误启**，急停恢复落实两步解锁。<br><br>
