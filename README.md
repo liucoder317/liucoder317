@@ -45,7 +45,7 @@
 <img src="assets/badge-arch.svg" alt="架构规划" height="18" valign="middle"> `STM32G0B1`（**FreeRTOS 三任务**）主站编排旋转 FOC（`G431`）与隔离 **闭环步进**（`F405`），双仓逐字节共用 `common/can_proto/` 协议与精简六态机；**9 套主机单测 + 双板 0W**。<br><br>
 <img src="assets/badge-risk.svg" alt="风险收敛" height="18" valign="middle"> `FDCAN TX Queue` 给 `0x000` 急停留专用槽；极短关中断临界区绑定单调故障代次 `fault_gen` **防 ABA 误启**，急停恢复落实两步解锁。<br><br>
 <img src="assets/badge-res.svg" alt="量化验收" height="18" valign="middle"> **75～80% 高负载 100/100 轮双轴急停 ≤ 400.2 / 380.2 µs**（0 错帧），同期 G431 **399 万拍全 ISR ≤ 28.08 µs**；断电双向互锁，主站冷重启 **6 ms** 同步锁存不自启。<br><br>
-[查看仓库](https://github.com/liucoder317/can-motion-hub) · [三板压测日志](https://github.com/liucoder317/can-motion-hub/blob/main/docs/test-log.md) · [共享协议](https://github.com/liucoder317/can-motion-hub/blob/main/docs/can_bus_protocol_v1.md) · [3D 拓扑示意](https://liucoder317.github.io/demos/can-3board-review.html)
+[查看仓库](https://github.com/liucoder317/can-motion-hub) · [真机联动 GIF](https://github.com/liucoder317/can-motion-hub/blob/main/docs/assets/can_3board_demo_preview.gif) · [三板压测日志](https://github.com/liucoder317/can-motion-hub/blob/main/docs/test-log.md) · [共享协议](https://github.com/liucoder317/can-motion-hub/blob/main/docs/can_bus_protocol_v1.md)
 
 </td>
 </tr>
@@ -81,7 +81,7 @@
 
 定位高刚度下两端 40 Hz 振荡源（穿越逼近测速低通相移峰）经四轮整定消除后，进一步整圈辨识库仑摩擦与 **256 点 1～48 阶齿槽谐波表**回填 Flash；A/B 实测速度周期 RMS 降 **71.55% / 74.67%**，CAN 200 Hz 20 轮往返误差 **≤ 0.010 rad（0 丢帧）**。
 
-[20 轮定位误差图](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/images/m5_pos_repeat_20cycles.svg) · [标定与抑振日志](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/test-log.md)
+[齿槽 A/B 抑振图](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/images/m3_cogging_ab_pos.svg) · [摆臂 Kt 拟合图](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/images/m3_kt_swing_fit.svg) · [20 轮定位误差图](https://github.com/liucoder317/foc-joint-servo/blob/main/docs/images/m5_pos_repeat_20cycles.svg)
 
 </td>
 <td width="50%" valign="top">
@@ -90,7 +90,7 @@
 
 针对拔线滞留旧帧与清故障瞬间旧使能并发风险，在从站落 `FDCAN TX Queue` + 独立急停槽 + 单调顺序戳，主站以极短临界区绑定单调故障代次 `fault_gen` 并强制两步解锁。75～80% 负载 100/100 轮双轴急停 **≤ 400.2 / 380.2 µs**，冷重启 **6 ms** 同步锁存不自启。
 
-[精简 CiA 402 六态机](https://github.com/liucoder317/can-motion-hub/blob/main/docs/assets/04_cia402_safety_state_machine.png) · [物理拓扑与仲裁](https://github.com/liucoder317/can-motion-hub/blob/main/docs/assets/01_can_3board_topology.png)
+[真机急停联动 GIF](https://github.com/liucoder317/can-motion-hub/blob/main/docs/assets/can_3board_demo_preview.gif) · [实拍三板台架](https://github.com/liucoder317/can-motion-hub/blob/main/docs/assets/can_3board_bench_real_1080p.jpg) · [精简 CiA 402 六态机](https://github.com/liucoder317/can-motion-hub/blob/main/docs/assets/04_cia402_safety_state_machine.png)
 
 </td>
 </tr>
